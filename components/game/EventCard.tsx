@@ -10,26 +10,38 @@ import { useEffect, useState } from "react"
 import { GameEvent, Choice } from "@/lib/types"
 import { cn } from "@/lib/utils"
 
-export function EventCard() {
-    const { week, updateStats, nextWeek, history, stats } = useGameStore()
+export function EventCard({ onComplete }: { onComplete: () => void }) {
+    const { week, updateStats, stats, character } = useGameStore()
     const [currentEvent, setCurrentEvent] = useState<GameEvent | null>(null)
     const [selectedChoice, setSelectedChoice] = useState<string | null>(null)
 
     useEffect(() => {
-        // Find event for this week or pick random
-        const event = EVENTS.find(e => e.week === week) || RANDOM_EVENTS[Math.floor(Math.random() * RANDOM_EVENTS.length)]
+        // Filter events eligible for this character
+        const eligibleEvents = RANDOM_EVENTS.filter(e => 
+            !e.requiredCharacter || (character && e.requiredCharacter === character.id)
+        );
+
+        // Find event for this week or pick random from eligible
+        const event = EVENTS.find(e => e.week === week && (!e.requiredCharacter || (character && e.requiredCharacter === character.id))) 
+            || eligibleEvents[Math.floor(Math.random() * eligibleEvents.length)]
+            
         setCurrentEvent(event)
         setSelectedChoice(null)
-    }, [week])
+    }, [week, character])
 
     const handleChoice = (choice: Choice) => {
+        // Check requirements (if any, though types.ts updated Choice to have requiredItem, logic not here yet)
+        if (choice.requiredItem) {
+             // ... checking logic would go here or be filtered out before rendering
+        }
+
         setSelectedChoice(choice.id)
         const effects = choice.effect(stats)
         updateStats(effects)
 
-        // Small delay before next week for impact
+        // Small delay before completing
         setTimeout(() => {
-            nextWeek()
+            onComplete()
         }, 1500)
     }
 

@@ -1,12 +1,36 @@
-export type StatType = 'cash' | 'credit' | 'sanity';
+export type StatType = 'cash' | 'credit' | 'sanity' | 'health';
 
 export interface GameStats {
     cash: number;
     credit: number;
     sanity: number;
+    health: number;
 }
 
 export type GameState = 'START' | 'PLAYING' | 'GAME_OVER_NORMAL' | 'GAME_OVER_NOMAD' | 'GAME_OVER_BAD' | 'GAME_OVER_DARK';
+
+export interface Item {
+    id: string;
+    name: string;
+    price: number;
+    description: string;
+    effect?: Partial<GameStats>;
+    resaleValue: number;
+}
+
+export interface Job {
+    id: string;
+    title: string;
+    description: string;
+    salary: number; // Weekly salary
+    requirements: {
+        credit?: number;
+        sanity?: number;
+        health?: number;
+        items?: string[];
+    };
+    risk?: number; // 0-100% chance of something bad happening
+}
 
 export interface Character {
     id: string;
@@ -15,6 +39,7 @@ export interface Character {
     description: string;
     initialStats: GameStats;
     perks: string[];
+    startItems?: string[]; // IDs of starting items
 }
 
 export interface Choice {
@@ -22,12 +47,15 @@ export interface Choice {
     text: string;
     effect: (stats: GameStats) => Partial<GameStats>;
     description?: string; // e.g. "-$200, +10 Sanity"
+    requiredItem?: string;
 }
 
 export interface GameEvent {
     id: string;
-    week: number;
+    week?: number; // Specific week, or -1 for random
+    type?: StatType; // Related stat
     title: string;
     description: string;
     choices: Choice[];
+    requiredCharacter?: string; // If present, only this character gets this event
 }

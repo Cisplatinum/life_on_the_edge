@@ -54,6 +54,10 @@ function CharacterCard({ character, onSelect }: { character: Character, onSelect
                         <span>SANITY</span>
                         <span className={character.initialStats.sanity < 50 ? "text-red-400" : "text-zinc-400"}>{character.initialStats.sanity}%</span>
                     </div>
+                    <div className="flex justify-between">
+                        <span>HEALTH</span>
+                        <span className={character.initialStats.health < 50 ? "text-red-400" : "text-zinc-400"}>{character.initialStats.health}%</span>
+                    </div>
                 </div>
 
                 <Button className="w-full mt-4 bg-zinc-100 text-zinc-900 hover:bg-white">Select Profile</Button>

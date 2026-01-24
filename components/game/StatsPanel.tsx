@@ -4,7 +4,7 @@ import { Progress } from "@/components/ui/progress"
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
 import { useGameStore } from "@/lib/store"
 import { cn } from "@/lib/utils"
-import { Wallet, CreditCard, Brain } from "lucide-react"
+import { Wallet, CreditCard, Brain, Heart } from "lucide-react"
 
 export function StatsPanel() {
     const { stats, week } = useGameStore()
@@ -22,6 +22,12 @@ export function StatsPanel() {
         return "bg-red-500"
     }
 
+    const getHealthColor = (val: number) => {
+        if (val >= 70) return "bg-emerald-500"
+        if (val >= 30) return "bg-yellow-500"
+        return "bg-red-500"
+    }
+
     return (
         <Card className="w-full bg-black/50 border-zinc-800 backdrop-blur-sm">
             <CardHeader className="pb-2">
@@ -30,11 +36,11 @@ export function StatsPanel() {
                     <div className="text-xs text-zinc-500 uppercase tracking-widest">Status: ACTIVE</div>
                 </div>
             </CardHeader>
-            <CardContent className="grid gap-4 md:grid-cols-3">
+            <CardContent className="grid gap-4 md:grid-cols-4">
                 {/* Cash Flow */}
                 <div className="flex flex-col space-y-2 p-3 rounded-md bg-zinc-900/50 border border-zinc-800">
                     <div className="flex items-center justify-between text-zinc-400 text-sm font-medium">
-                        <span className="flex items-center gap-2"><Wallet className="w-4 h-4" /> CASH FLOW</span>
+                        <span className="flex items-center gap-2"><Wallet className="w-4 h-4" /> CASH</span>
                         <span className={cn(stats.cash < 0 ? "text-red-500" : "text-emerald-400 font-mono")}>
                             ${stats.cash.toLocaleString()}
                         </span>
@@ -66,6 +72,22 @@ export function StatsPanel() {
                         <div
                             className={cn("h-full transition-all duration-500", getSanityColor(stats.sanity))}
                             style={{ width: `${Math.min(100, Math.max(0, stats.sanity))}%` }}
+                        />
+                    </div>
+                </div>
+
+                 {/* Health */}
+                 <div className="flex flex-col space-y-2 p-3 rounded-md bg-zinc-900/50 border border-zinc-800">
+                    <div className="flex items-center justify-between text-zinc-400 text-sm font-medium">
+                        <span className="flex items-center gap-2"><Heart className="w-4 h-4" /> HEALTH</span>
+                        <span className={cn("font-mono", stats.health < 30 ? "text-red-500" : "text-zinc-200")}>
+                            {stats.health}%
+                        </span>
+                    </div>
+                    <div className="h-1.5 w-full bg-zinc-800 rounded-full overflow-hidden">
+                        <div
+                            className={cn("h-full transition-all duration-500", getHealthColor(stats.health))}
+                            style={{ width: `${Math.min(100, Math.max(0, stats.health))}%` }}
                         />
                     </div>
                 </div>
