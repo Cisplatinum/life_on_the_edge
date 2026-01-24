@@ -7,7 +7,7 @@ export interface GameStats {
     health: number;
 }
 
-export type GameState = 'START' | 'PLAYING' | 'GAME_OVER_NORMAL' | 'GAME_OVER_NOMAD' | 'GAME_OVER_BAD' | 'GAME_OVER_DARK';
+export type GameState = 'START' | 'CHARACTER_SELECT' | 'PLAYING' | 'GAME_OVER_NORMAL' | 'GAME_OVER_NOMAD' | 'GAME_OVER_BAD' | 'GAME_OVER_DARK';
 
 export interface Item {
     id: string;
