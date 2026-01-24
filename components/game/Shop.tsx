@@ -20,7 +20,7 @@ export function Shop() {
         <Card className="w-full bg-black/50 border-zinc-800 backdrop-blur-sm">
             <CardHeader className="pb-2">
                 <CardTitle className="flex items-center gap-2 text-xl font-bold tracking-widest text-zinc-100">
-                    <ShoppingBag className="w-5 h-5" /> BLACK MARKET
+                    <ShoppingBag className="w-5 h-5" /> 地下商店
                 </CardTitle>
             </CardHeader>
             <CardContent className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -52,7 +52,7 @@ export function Shop() {
                                     onClick={() => handleBuy(item.id, item.price, item.effect)}
                                     className="bg-zinc-800 hover:bg-zinc-700 text-zinc-100"
                                 >
-                                    {alreadyOwned && !isConsumable ? "Owned" : "Buy"}
+                                    {alreadyOwned && !isConsumable ? "已拥有" : "购买"}
                                 </Button>
                             </div>
                         </div>

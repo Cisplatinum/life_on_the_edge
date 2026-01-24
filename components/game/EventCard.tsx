@@ -43,14 +43,14 @@ export function EventCard({ onComplete }: { onComplete: () => void }) {
         onComplete()
     }
 
-    if (!currentEvent) return <div>Loading...</div>
+    if (!currentEvent) return <div>加载中...</div>
 
     return (
         <Card className="w-full max-w-2xl mx-auto bg-zinc-900 border-zinc-800 shadow-2xl animate-in fade-in zoom-in duration-500">
             <CardHeader>
                 <div className="flex justify-between items-start mb-2">
-                    <Badge variant="outline" className="text-zinc-400 border-zinc-700">INCIDENT #{week + 1024}</Badge>
-                    <span className="text-xs text-zinc-500">URGENT</span>
+                    <Badge variant="outline" className="text-zinc-400 border-zinc-700">事件 #{week + 1024}</Badge>
+                    <span className="text-xs text-zinc-500">紧急</span>
                 </div>
                 <CardTitle className="text-2xl text-zinc-100">{currentEvent.title}</CardTitle>
                 <CardDescription className="text-lg text-zinc-400 mt-4 leading-relaxed">
@@ -78,7 +78,7 @@ export function EventCard({ onComplete }: { onComplete: () => void }) {
                 ))}
             </CardContent>
             <CardFooter className="justify-center text-xs text-zinc-600 pb-6">
-                CHOOSE CAREFULLY - AUTO-SAVE ENABLED
+                请谨慎选择 - 自动存档已启用
             </CardFooter>
         </Card>
     )

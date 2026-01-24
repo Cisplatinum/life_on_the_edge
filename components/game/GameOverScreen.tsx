@@ -9,23 +9,23 @@ export function GameOverScreen() {
 
     const endings: Record<string, { title: string, desc: string, color: string }> = {
         'GAME_OVER_NORMAL': {
-            title: "ENDING A: Return to Mediocrity",
-            desc: "You survived. You have a job, a roof, and acceptable debt. You are safe, but you are trapped.",
+            title: "结局 A: 回归平庸",
+            desc: "你活下来了。你有工作，有住所，债务也在可控范围内。你安全了，但你被困住了。",
             color: "text-zinc-400"
         },
         'GAME_OVER_NOMAD': {
-            title: "ENDING B: Cyber Nomad",
-            desc: "You lost your home, but found freedom. The city is your campsite.",
+            title: "结局 B: 赛博游牧",
+            desc: "你失去了家，但找到了自由。城市就是你的露营地。",
             color: "text-blue-400"
         },
         'GAME_OVER_BAD': {
-            title: "ENDING C: System Erasure",
-            desc: "Zero cash. Zero credit. Zero sanity. You have ceased to exist in the database.",
+            title: "结局 C: 系统抹除",
+            desc: "没钱。没信用。没理智。你在数据库中已不复存在。",
             color: "text-red-600"
         },
         'GAME_OVER_DARK': {
-            title: "ENDING D: Dark Tycoon",
-            desc: "You sold your soul for cash. You are rich, but you are no longer human.",
+            title: "结局 D: 灰产大亨",
+            desc: "你为了钱出卖了灵魂。你富有了，但你不再是人。",
             color: "text-purple-500"
         }
     }
@@ -38,7 +38,7 @@ export function GameOverScreen() {
             <p className="text-xl text-zinc-300 max-w-lg text-center">{ending.desc}</p>
 
             <Button size="lg" onClick={resetGame} className="bg-white text-black hover:bg-zinc-200 mt-8">
-                Try Again
+                重试
             </Button>
         </div>
     )

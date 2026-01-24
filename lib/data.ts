@@ -3,44 +3,44 @@ import { Character, GameEvent, Item, Job } from './types';
 export const CHARACTERS: Character[] = [
     {
         id: 'immigrant',
-        name: 'Mateo',
-        title: 'Undocumented Immigrant',
-        description: 'No status, no safety net. You live in the shadows. Constant fear of deportation.',
+        name: '马特奥',
+        title: '无证移民',
+        description: '没有身份，没有保障。你生活在阴影中，时刻担心被驱逐出境。',
         initialStats: {
             cash: 100,
             credit: 300,
             sanity: 40,
             health: 60
         },
-        perks: ['Shadow Worker: Can work jobs without ID check', 'Survivalist: Hunger drains health 20% slower'],
+        perks: ['黑工: 可以无需ID检查工作', '生存专家: 饥饿消耗健康的速度降低20%'],
         startItems: []
     },
     {
         id: 'clerk',
-        name: 'Robert',
-        title: 'Laid-off Clerk',
-        description: 'Recently divorced and fired. Zero savings. One bad week away from homelessness.',
+        name: '罗伯特',
+        title: '失业职员',
+        description: '刚刚离婚并被解雇。零积蓄。离流落街头只差一个糟糕的星期。',
         initialStats: {
             cash: 500,
             credit: 500,
             sanity: 50,
             health: 80
         },
-        perks: ['Bureaucrat: +10% success in negotiations', 'Former Life: Starts with "Suit"'],
+        perks: ['官僚: 谈判成功率 +10%', '前世: 初始拥有“廉价西装”'],
         startItems: ['suit']
     },
     {
         id: 'veteran',
-        name: 'John',
-        title: 'PTSD Veteran',
-        description: 'Haunted by the past. High physical resilience, but your mind is a minefield.',
+        name: '约翰',
+        title: 'PTSD 退伍军人',
+        description: '被过去缠绕。身体强壮，但精神世界如同雷区。',
         initialStats: {
             cash: 200,
             credit: 400,
             sanity: 20,
             health: 90
         },
-        perks: ['Combat Training: +20 Health max', 'Flashbacks: Random Sanity drops'],
+        perks: ['战斗训练: 生命上限 +20', '闪回: 随机理智下降'],
         startItems: ['medals']
     }
 ];
@@ -48,61 +48,61 @@ export const CHARACTERS: Character[] = [
 export const SHOP_ITEMS: Item[] = [
     {
         id: 'bread',
-        name: 'Stale Bread',
+        name: '陈旧面包',
         price: 10,
-        description: '+10 Health',
+        description: '+10 健康',
         effect: { health: 10 },
         resaleValue: 0
     },
     {
         id: 'medkit',
-        name: 'Basic Medkit',
+        name: '基础急救包',
         price: 50,
-        description: '+30 Health',
+        description: '+30 健康',
         effect: { health: 30 },
         resaleValue: 10
     },
     {
         id: 'alcohol',
-        name: 'Cheap Vodka',
+        name: '廉价伏特加',
         price: 20,
-        description: '+20 Sanity, -10 Health',
+        description: '+20 理智, -10 健康',
         effect: { sanity: 20, health: -10 },
         resaleValue: 5
     },
     {
         id: 'tent',
-        name: 'Camping Tent',
+        name: '露营帐篷',
         price: 150,
-        description: 'A portable home. Prevents health loss from sleeping on streets.',
+        description: '移动的家。防止露宿街头导致的健康流失。',
         resaleValue: 50
     },
     {
         id: 'bike',
-        name: 'Used Bicycle',
+        name: '二手自行车',
         price: 100,
-        description: 'Unlocks delivery jobs.',
+        description: '解锁外卖工作。',
         resaleValue: 30
     },
     {
         id: 'suit',
-        name: 'Cheap Suit',
+        name: '廉价西装',
         price: 200,
-        description: 'Required for office interviews.',
+        description: '办公室面试必需品。',
         resaleValue: 50
     },
     {
         id: 'apartment',
-        name: 'Apartment Lease',
+        name: '公寓租约',
         price: 2000,
-        description: 'A fixed address. Required for Normal Ending.',
+        description: '固定住址。普通结局必需。',
         resaleValue: 0
     },
     {
         id: 'van',
-        name: 'Used Van',
+        name: '二手货车',
         price: 1500,
-        description: 'Mobile home. Unlocks Nomad Ending.',
+        description: '移动房车。解锁游牧结局。',
         resaleValue: 500
     }
 ];
@@ -110,8 +110,8 @@ export const SHOP_ITEMS: Item[] = [
 export const JOBS: Job[] = [
     {
         id: 'dish_washer',
-        title: 'Dishwasher',
-        description: 'Backbreaking work in a humid kitchen. Cash only.',
+        title: '洗碗工',
+        description: '潮湿厨房里的繁重工作。仅限现金。',
         salary: 300,
         requirements: {
             health: 40
@@ -120,8 +120,8 @@ export const JOBS: Job[] = [
     },
     {
         id: 'uber_eats',
-        title: 'Food Delivery',
-        description: 'Gig economy work. Flexible but tiring.',
+        title: '外卖配送',
+        description: '零工经济。灵活但累人。',
         salary: 400,
         requirements: {
             items: ['bike']
@@ -130,8 +130,8 @@ export const JOBS: Job[] = [
     },
     {
         id: 'construction',
-        title: 'Day Laborer',
-        description: 'Heavy lifting at construction sites.',
+        title: '临时工',
+        description: '建筑工地的重体力活。',
         salary: 500,
         requirements: {
             health: 70
@@ -140,8 +140,8 @@ export const JOBS: Job[] = [
     },
     {
         id: 'office_temp',
-        title: 'Office Temp',
-        description: 'Data entry and filing. Soul crushing but safe.',
+        title: '办公室临时工',
+        description: '数据录入和归档。扼杀灵魂但安全。',
         salary: 600,
         requirements: {
             credit: 600,
@@ -156,80 +156,80 @@ export const EVENTS: GameEvent[] = [
     {
         id: 'police_check',
         type: 'credit',
-        title: 'Random Check',
-        description: 'Police are checking IDs at the subway station.',
+        title: '随机检查',
+        description: '警察正在地铁站检查身份证。',
         choices: [
             {
                 id: 'run',
-                text: 'Run away',
+                text: '逃跑',
                 effect: (stats) => ({ sanity: -10, health: -5 }),
-                description: 'Risk injury and stress'
+                description: '有受伤和压力的风险'
             },
             {
                 id: 'show_id',
-                text: 'Show ID',
+                text: '出示ID',
                 effect: (stats) => stats.credit < 400 ? { cash: -50, sanity: -20 } : { sanity: -5 },
-                description: 'If low credit, get fined.'
+                description: '如果信用低，会被罚款。'
             }
         ]
     },
     {
         id: 'sickness',
         type: 'health',
-        title: 'Flu Season',
-        description: 'You wake up with a burning fever.',
+        title: '流感季节',
+        description: '你醒来时发着高烧。',
         choices: [
             {
                 id: 'doctor',
-                text: 'Go to clinic ($100)',
+                text: '去诊所 ($100)',
                 effect: (stats) => ({ cash: -100, health: +10 }),
-                description: '-$100, Recover'
+                description: '-$100, 恢复健康'
             },
             {
                 id: 'sleep',
-                text: 'Sleep it off',
+                text: '睡一觉',
                 effect: (stats) => ({ health: -15, sanity: -5 }),
-                description: 'Health -15'
+                description: '健康 -15'
             }
         ]
     },
     {
         id: 'bad_news',
         type: 'sanity',
-        title: 'Bad News',
-        description: 'You see a news report about the economy crashing further.',
+        title: '坏消息',
+        description: '你看到新闻报道经济进一步崩溃。',
         choices: [
             {
                 id: 'panic',
-                text: 'Panic',
+                text: '恐慌',
                 effect: (stats) => ({ sanity: -15 }),
-                description: 'Sanity -15'
+                description: '理智 -15'
             },
             {
                 id: 'ignore',
-                text: 'Ignore it',
+                text: '忽略它',
                 effect: (stats) => ({ sanity: -5 }),
-                description: 'Sanity -5'
+                description: '理智 -5'
             }
         ]
     },
          {
              id: 'found_money',
              type: 'cash',
-             title: 'Lucky Day',
-             description: 'You find a wallet on the ground.',
+             title: '幸运日',
+             description: '你在地上发现了一个钱包。',
              choices: [
                  {
                      id: 'keep',
-                     text: 'Keep it',
+                     text: '据为己有',
                      effect: (stats) => ({ cash: +200, credit: -10 }),
-                     description: '+$200, Credit -10'
+                     description: '+$200, 信用 -10'
                  },
                  {
                      id: 'return',
-                     text: 'Return it',
+                     text: '归还钱包',
                      effect: (stats) => ({ credit: +20, sanity: +10 }),
-                     description: 'Credit +20, Sanity +10'
+                     description: '信用 +20, 理智 +10'
                  }
              ]
          },
@@ -238,20 +238,20 @@ export const EVENTS: GameEvent[] = [
              id: 'immigration_raid',
              requiredCharacter: 'immigrant',
              type: 'sanity',
-             title: 'ICE Raid',
-             description: 'Immigration officers are raiding your workplace.',
+             title: '移民局突袭',
+             description: '移民局官员正在突袭你的工作场所。',
              choices: [
                  {
                      id: 'hide',
-                     text: 'Hide in freezer',
+                     text: '躲在冷库',
                      effect: (stats) => ({ health: -10, sanity: -20 }),
-                     description: 'Health -10, Sanity -20'
+                     description: '健康 -10, 理智 -20'
                  },
                  {
                      id: 'run_back',
-                     text: 'Run out back',
+                     text: '从后门逃跑',
                      effect: (stats) => ({ health: -5, sanity: -10 }), // lower risk?
-                     description: 'Health -5, Sanity -10'
+                     description: '健康 -5, 理智 -10'
                  }
              ]
          },
@@ -259,20 +259,20 @@ export const EVENTS: GameEvent[] = [
              id: 'alimony_demand',
              requiredCharacter: 'clerk',
              type: 'cash',
-             title: 'Legal Demand',
-             description: 'Your ex-spouse is demanding missed alimony payments.',
+             title: '法律传票',
+             description: '你的前妻要求支付拖欠的赡养费。',
              choices: [
                  {
                      id: 'pay',
-                     text: 'Pay up ($300)',
+                     text: '支付 ($300)',
                      effect: (stats) => ({ cash: -300, sanity: +5 }),
                      description: '-$300'
                  },
                  {
                      id: 'ignore',
-                     text: 'Ignore it',
+                     text: '忽略它',
                      effect: (stats) => ({ credit: -30, sanity: -10 }),
-                     description: 'Credit -30, Stress'
+                     description: '信用 -30, 压力上升'
                  }
              ]
          },
@@ -280,24 +280,23 @@ export const EVENTS: GameEvent[] = [
              id: 'flashback_episode',
              requiredCharacter: 'veteran',
              type: 'sanity',
-             title: 'Fireworks',
-             description: 'Kids are setting off fireworks nearby. It sounds like mortar fire.',
+             title: '烟花',
+             description: '附近的孩子们在放烟花。听起来像迫击炮火。',
              choices: [
                  {
                      id: 'medicate',
-                     text: 'Take meds ($50)',
+                     text: '服药 ($50)',
                      effect: (stats) => ({ cash: -50, sanity: +10 }),
-                     description: '-$50, Sanity +10'
+                     description: '-$50, 理智 +10'
                  },
                  {
                      id: 'suffer',
-                     text: 'Ride it out',
+                     text: '忍受',
                      effect: (stats) => ({ sanity: -30 }),
-                     description: 'Sanity -30'
+                     description: '理智 -30'
                  }
              ]
          }
      ];
      
      export const RANDOM_EVENTS = EVENTS; // For now, all events can be random if not week-bound
-     

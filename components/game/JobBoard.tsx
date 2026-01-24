@@ -26,7 +26,7 @@ export function JobBoard() {
         <Card className="w-full bg-black/50 border-zinc-800 backdrop-blur-sm">
             <CardHeader className="pb-2">
                 <CardTitle className="flex items-center gap-2 text-xl font-bold tracking-widest text-zinc-100">
-                    <Briefcase className="w-5 h-5" /> GIG ECONOMY
+                    <Briefcase className="w-5 h-5" /> 零工经济
                 </CardTitle>
             </CardHeader>
             <CardContent className="grid gap-4 md:grid-cols-2">
@@ -39,26 +39,26 @@ export function JobBoard() {
                             <div>
                                 <div className="flex justify-between items-start">
                                     <h3 className="font-bold text-zinc-200">{job.title}</h3>
-                                    {isCurrent && <Badge variant="outline" className="border-emerald-500 text-emerald-500">Active</Badge>}
+                                    {isCurrent && <Badge variant="outline" className="border-emerald-500 text-emerald-500">工作中</Badge>}
                                 </div>
                                 <p className="text-xs text-zinc-400 mt-1">{job.description}</p>
                                 
                                 <div className="mt-2 space-y-1">
-                                    <div className="text-xs text-zinc-500">Requirements:</div>
+                                    <div className="text-xs text-zinc-500">要求:</div>
                                     <div className="flex flex-wrap gap-1">
                                         {job.requirements.credit && (
                                             <Badge variant="secondary" className={`text-[10px] ${stats.credit >= job.requirements.credit ? 'text-zinc-400' : 'text-red-400'}`}>
-                                                Credit {job.requirements.credit}+
+                                                信用 {job.requirements.credit}+
                                             </Badge>
                                         )}
                                         {job.requirements.health && (
                                             <Badge variant="secondary" className={`text-[10px] ${stats.health >= job.requirements.health ? 'text-zinc-400' : 'text-red-400'}`}>
-                                                Health {job.requirements.health}+
+                                                健康 {job.requirements.health}+
                                             </Badge>
                                         )}
                                         {job.requirements.items?.map((item: string) => (
                                             <Badge key={item} variant="secondary" className={`text-[10px] ${inventory.includes(item) ? 'text-zinc-400' : 'text-red-400'}`}>
-                                                Has {item}
+                                                持有 {item}
                                             </Badge>
                                         ))}
                                     </div>
@@ -67,7 +67,7 @@ export function JobBoard() {
                             
                             <div className="mt-4 flex items-center justify-between">
                                 <span className="text-emerald-400 font-mono text-sm">
-                                    ${job.salary}/week
+                                    ${job.salary}/周
                                 </span>
                                 {isCurrent ? (
                                     <Button 
@@ -76,7 +76,7 @@ export function JobBoard() {
                                         onClick={() => setJob(null)}
                                         className="h-7 text-xs"
                                     >
-                                        Quit
+                                        辞职
                                     </Button>
                                 ) : (
                                     <Button 
@@ -85,7 +85,7 @@ export function JobBoard() {
                                         onClick={() => setJob(job)}
                                         className="h-7 text-xs bg-zinc-800 hover:bg-zinc-700 text-zinc-100"
                                     >
-                                        Apply
+                                        申请
                                     </Button>
                                 )}
                             </div>

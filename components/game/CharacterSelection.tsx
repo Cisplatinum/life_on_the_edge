@@ -13,7 +13,7 @@ export function CharacterSelection() {
         <div className="flex flex-col items-center justify-center min-h-[80vh] w-full max-w-4xl mx-auto p-4 space-y-8 animate-in fade-in duration-1000">
             <div className="text-center space-y-4">
                 <h2 className="text-3xl font-bold text-white tracking-widest uppercase">
-                    Select Your Character
+                    选择你的角色
                 </h2>
             </div>
 
@@ -39,25 +39,25 @@ function CharacterCard({ character, onSelect }: { character: Character, onSelect
 
                 <div className="space-y-2 text-xs font-mono text-zinc-500">
                     <div className="flex justify-between">
-                        <span>CASH</span>
+                        <span>现金</span>
                         <span className={character.initialStats.cash > 1000 ? "text-green-400" : "text-zinc-400"}>${character.initialStats.cash}</span>
                     </div>
                     <div className="flex justify-between">
-                        <span>CREDIT</span>
+                        <span>信用</span>
                         <span className={character.initialStats.credit > 700 ? "text-green-400" : "text-zinc-400"}>{character.initialStats.credit}</span>
                     </div>
                     <div className="flex justify-between">
-                        <span>SANITY</span>
+                        <span>理智</span>
                         <span className={character.initialStats.sanity < 50 ? "text-red-400" : "text-zinc-400"}>{character.initialStats.sanity}%</span>
                     </div>
                     <div className="flex justify-between">
-                        <span>HEALTH</span>
+                        <span>健康</span>
                         <span className={character.initialStats.health < 50 ? "text-red-400" : "text-zinc-400"}>{character.initialStats.health}%</span>
                     </div>
                 </div>
 
                 <div className="flex-1" />
-                <Button className="w-full bg-zinc-100 text-zinc-900 hover:bg-white">Select Profile</Button>
+                <Button className="w-full bg-zinc-100 text-zinc-900 hover:bg-white">选择角色</Button>
             </CardContent>
         </Card>
     )

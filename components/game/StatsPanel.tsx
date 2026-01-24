@@ -32,15 +32,15 @@ export function StatsPanel() {
         <Card className="w-full bg-black/50 border-zinc-800 backdrop-blur-sm">
             <CardHeader className="pb-2">
                 <div className="flex justify-between items-center">
-                    <CardTitle className="text-xl font-bold tracking-widest text-zinc-100">WEEK {week}</CardTitle>
-                    <div className="text-xs text-zinc-500 uppercase tracking-widest">Status: ACTIVE</div>
+                    <CardTitle className="text-xl font-bold tracking-widest text-zinc-100">第 {week} 周</CardTitle>
+                    <div className="text-xs text-zinc-500 uppercase tracking-widest">状态: 存活</div>
                 </div>
             </CardHeader>
             <CardContent className="grid gap-4 md:grid-cols-4">
                 {/* Cash Flow */}
                 <div className="flex flex-col space-y-2 p-3 rounded-md bg-zinc-900/50 border border-zinc-800">
                     <div className="flex items-center justify-between text-zinc-400 text-sm font-medium">
-                        <span className="flex items-center gap-2"><Wallet className="w-4 h-4" /> CASH</span>
+                        <span className="flex items-center gap-2"><Wallet className="w-4 h-4" /> 现金</span>
                         <span className={cn(stats.cash < 0 ? "text-red-500" : "text-emerald-400 font-mono")}>
                             ${stats.cash.toLocaleString()}
                         </span>
@@ -51,7 +51,7 @@ export function StatsPanel() {
                 {/* Credit Score */}
                 <div className="flex flex-col space-y-2 p-3 rounded-md bg-zinc-900/50 border border-zinc-800">
                     <div className="flex items-center justify-between text-zinc-400 text-sm font-medium">
-                        <span className="flex items-center gap-2"><CreditCard className="w-4 h-4" /> CREDIT</span>
+                        <span className="flex items-center gap-2"><CreditCard className="w-4 h-4" /> 信用</span>
                         <span className={cn("font-mono", getCreditColor(stats.credit))}>
                             {stats.credit}
                         </span>
@@ -63,7 +63,7 @@ export function StatsPanel() {
                 {/* Sanity */}
                 <div className="flex flex-col space-y-2 p-3 rounded-md bg-zinc-900/50 border border-zinc-800">
                     <div className="flex items-center justify-between text-zinc-400 text-sm font-medium">
-                        <span className="flex items-center gap-2"><Brain className="w-4 h-4" /> SANITY</span>
+                        <span className="flex items-center gap-2"><Brain className="w-4 h-4" /> 理智</span>
                         <span className={cn("font-mono", stats.sanity < 30 ? "text-red-500" : "text-zinc-200")}>
                             {stats.sanity}%
                         </span>
@@ -79,7 +79,7 @@ export function StatsPanel() {
                  {/* Health */}
                  <div className="flex flex-col space-y-2 p-3 rounded-md bg-zinc-900/50 border border-zinc-800">
                     <div className="flex items-center justify-between text-zinc-400 text-sm font-medium">
-                        <span className="flex items-center gap-2"><Heart className="w-4 h-4" /> HEALTH</span>
+                        <span className="flex items-center gap-2"><Heart className="w-4 h-4" /> 健康</span>
                         <span className={cn("font-mono", stats.health < 30 ? "text-red-500" : "text-zinc-200")}>
                             {stats.health}%
                         </span>

@@ -22,13 +22,13 @@ export function TitleScreen() {
             <div className="relative z-10 flex flex-col items-center space-y-12 p-4 text-center animate-in fade-in zoom-in duration-1000">
                 <div className="space-y-4">
                     <h1 className="text-6xl md:text-8xl font-black text-white tracking-tighter uppercase drop-shadow-2xl">
-                        Escape the <br />
+                        逃离 <br />
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-orange-600">
-                            Kill Line
+                            斩杀线
                         </span>
                     </h1>
                     <p className="text-xl md:text-2xl text-zinc-300 max-w-2xl mx-auto font-light tracking-wide">
-                        Survive the system. Outrun the statistics.
+                        在系统中求生，跑赢统计数据。
                     </p>
                 </div>
 
@@ -37,12 +37,12 @@ export function TitleScreen() {
                     className="text-xl px-12 py-8 bg-white text-black hover:bg-zinc-200 transition-transform hover:scale-105 shadow-[0_0_30px_rgba(255,255,255,0.3)]"
                     onClick={() => setGameState('CHARACTER_SELECT')}
                 >
-                    START GAME
+                    开始游戏
                 </Button>
             </div>
 
             <div className="absolute bottom-8 text-zinc-600 text-xs tracking-widest uppercase z-10">
-                v0.1.0 // EARLY ACCESS
+                v0.1.0 // 抢先体验
             </div>
         </div>
     )

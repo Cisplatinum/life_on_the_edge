@@ -72,7 +72,7 @@ export default function Home() {
                                     onClick={() => setActiveSystem(null)}
                                     className="text-zinc-500 hover:text-zinc-100"
                                 >
-                                    <X className="w-4 h-4 mr-2" /> Back to Game
+                                    <X className="w-4 h-4 mr-2" /> 返回
                                 </Button>
                             </div>
                             {activeSystem === 'shop' && <Shop />}
@@ -101,7 +101,7 @@ export default function Home() {
                             )}
                         >
                             <ShoppingBag className="w-6 h-6" />
-                            <span className="text-[10px] uppercase tracking-widest font-bold">Shop</span>
+                            <span className="text-[10px] uppercase tracking-widest font-bold">商店</span>
                         </Button>
                         <Button 
                             variant="ghost"
@@ -112,7 +112,7 @@ export default function Home() {
                             )}
                         >
                             <Briefcase className="w-6 h-6" />
-                            <span className="text-[10px] uppercase tracking-widest font-bold">Jobs</span>
+                            <span className="text-[10px] uppercase tracking-widest font-bold">工作</span>
                         </Button>
                         <Button 
                             variant="ghost"
@@ -123,7 +123,7 @@ export default function Home() {
                             )}
                         >
                             <Backpack className="w-6 h-6" />
-                            <span className="text-[10px] uppercase tracking-widest font-bold">Stash</span>
+                            <span className="text-[10px] uppercase tracking-widest font-bold">仓库</span>
                         </Button>
                     </div>
                 </div>

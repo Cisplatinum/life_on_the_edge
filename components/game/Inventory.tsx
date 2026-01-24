@@ -30,12 +30,12 @@ export function Inventory() {
         <Card className="w-full bg-black/50 border-zinc-800 backdrop-blur-sm">
             <CardHeader className="pb-2">
                 <CardTitle className="flex items-center gap-2 text-xl font-bold tracking-widest text-zinc-100">
-                    <Backpack className="w-5 h-5" /> INVENTORY
+                    <Backpack className="w-5 h-5" /> 物品栏
                 </CardTitle>
             </CardHeader>
             <CardContent className="grid gap-4 md:grid-cols-2">
                 {uniqueItems.length === 0 && (
-                    <div className="text-zinc-500 text-sm italic p-4">Your pockets are empty.</div>
+                    <div className="text-zinc-500 text-sm italic p-4">你的口袋空空如也。</div>
                 )}
                 {uniqueItems.map((itemId) => {
                     const itemDef = SHOP_ITEMS.find(i => i.id === itemId);
@@ -47,7 +47,7 @@ export function Inventory() {
                         <div key={itemId} className="flex items-center justify-between p-3 rounded-md bg-zinc-900/50 border border-zinc-800">
                             <div>
                                 <h3 className="font-bold text-zinc-200">{itemDef.name} {count > 1 && `x${count}`}</h3>
-                                <p className="text-xs text-zinc-500">Resale: ${itemDef.resaleValue}</p>
+                                <p className="text-xs text-zinc-500">售价: ${itemDef.resaleValue}</p>
                             </div>
                             <Button 
                                 size="sm" 
@@ -55,7 +55,7 @@ export function Inventory() {
                                 onClick={() => handleSell(itemId)}
                                 className="h-7 text-xs border-zinc-700 hover:bg-zinc-800 text-zinc-300"
                             >
-                                Sell (+${itemDef.resaleValue})
+                                出售 (+${itemDef.resaleValue})
                             </Button>
                         </div>
                     )
