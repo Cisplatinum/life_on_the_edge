@@ -30,19 +30,17 @@ export function EventCard({ onComplete }: { onComplete: () => void }) {
     }, [week, character])
 
     const handleChoice = (choice: Choice) => {
-        // Check requirements (if any, though types.ts updated Choice to have requiredItem, logic not here yet)
+        // Check requirements (if any)
         if (choice.requiredItem) {
-             // ... checking logic would go here or be filtered out before rendering
+             // ... checking logic would go here
         }
 
         setSelectedChoice(choice.id)
         const effects = choice.effect(stats)
         updateStats(effects)
 
-        // Small delay before completing
-        setTimeout(() => {
-            onComplete()
-        }, 1500)
+        // Call onComplete immediately
+        onComplete()
     }
 
     if (!currentEvent) return <div>Loading...</div>

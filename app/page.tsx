@@ -76,23 +76,10 @@ export default function Home() {
                     </div>
                 ) : (
                     <div className="w-full flex justify-center">
-                        {isEventActive ? (
-                            <EventCard onComplete={() => setIsEventActive(false)} />
-                        ) : (
-                            <Card className="w-full max-w-lg bg-zinc-900/80 border-zinc-800 p-8 text-center space-y-6 animate-in fade-in zoom-in duration-300">
-                                <div className="space-y-2">
-                                    <h2 className="text-2xl font-bold text-zinc-100">Week {week} Complete</h2>
-                                    <p className="text-zinc-400">You survived another week. Prepare yourself for what comes next.</p>
-                                </div>
-                                <Button 
-                                    size="lg" 
-                                    className="w-full bg-red-600 hover:bg-red-700 text-white gap-2 shadow-lg shadow-red-900/20"
-                                    onClick={handleNextWeek}
-                                >
-                                    START WEEK {week + 1} <ArrowRight className="w-5 h-5" />
-                                </Button>
-                            </Card>
-                        )}
+                        <EventCard 
+                            key={week} 
+                            onComplete={handleNextWeek} 
+                        />
                     </div>
                 )}
             </div>
