@@ -16,7 +16,7 @@ import { ArrowRight, ShoppingBag, Briefcase, Backpack, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 export default function Home() {
-  const { gameState, stats, setGameState, nextWeek, week } = useGameStore()
+  const { gameState, stats, setGameState, nextMonth, month } = useGameStore()
   const [isEventActive, setIsEventActive] = useState(true)
   const [activeSystem, setActiveSystem] = useState<'shop' | 'jobs' | 'inventory' | null>(null)
 
@@ -34,8 +34,8 @@ export default function Home() {
     }
   }, [stats, gameState, setGameState])
 
-  const handleNextWeek = () => {
-    nextWeek()
+  const handleNextMonth = () => {
+    nextMonth()
     setIsEventActive(true)
     setActiveSystem(null)
   }
@@ -82,8 +82,8 @@ export default function Home() {
                     ) : (
                         <div className="w-full flex justify-center">
                             <EventCard 
-                                key={week} 
-                                onComplete={handleNextWeek} 
+                                key={month} 
+                                onComplete={handleNextMonth} 
                             />
                         </div>
                     )}

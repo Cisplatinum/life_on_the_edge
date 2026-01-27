@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 import { Wallet, CreditCard, Brain, Heart, Zap } from "lucide-react"
 
 export function StatsPanel() {
-    const { stats, week } = useGameStore()
+    const { stats, month } = useGameStore()
 
     // Helper to determine color based on value thresholds
     const getCreditColor = (val: number) => {
@@ -38,7 +38,7 @@ export function StatsPanel() {
         <Card className="w-full bg-black/50 border-zinc-800 backdrop-blur-sm">
             <CardHeader className="pb-2">
                 <div className="flex justify-between items-center">
-                    <CardTitle className="text-xl font-bold tracking-widest text-zinc-100">第 {week} 周</CardTitle>
+                    <CardTitle className="text-xl font-bold tracking-widest text-zinc-100">第 {month} 月</CardTitle>
                     <div className="text-xs text-zinc-500 uppercase tracking-widest">状态: 存活</div>
                 </div>
             </CardHeader>

@@ -23,8 +23,8 @@ export interface Job {
     id: string;
     title: string;
     description: string;
-    salary: number; // Weekly salary
-    staminaCost: number; // Weekly stamina cost
+    salary: number; // Monthly salary
+    staminaCost: number; // Monthly stamina cost
     requirements: {
         credit?: number;
         sanity?: number;
@@ -55,7 +55,7 @@ export interface Choice {
 
 export interface GameEvent {
     id: string;
-    week?: number; // Specific week, or -1 for random
+    month?: number; // Specific month, or -1 for random
     type?: StatType; // Related stat
     title: string;
     description: string;

@@ -3,7 +3,7 @@ import { GameStats, GameState, Character, GameEvent, Item, Job } from './types';
 
 interface GameStore {
     stats: GameStats;
-    week: number;
+    month: number;
     gameState: GameState;
     character: Character | null;
     inventory: string[];
@@ -12,7 +12,7 @@ interface GameStore {
 
     // Actions
     startGame: (character: Character) => void;
-    nextWeek: () => void;
+    nextMonth: () => void;
     updateStats: (delta: Partial<GameStats>) => void;
     setGameState: (state: GameState) => void;
     resetGame: () => void;
@@ -25,7 +25,7 @@ interface GameStore {
 
 export const useGameStore = create<GameStore>((set, get) => ({
     stats: { cash: 0, credit: 0, sanity: 0, health: 0, stamina: 0 },
-    week: 1,
+    month: 1,
     gameState: 'START',
     character: null,
     inventory: [],
@@ -37,15 +37,15 @@ export const useGameStore = create<GameStore>((set, get) => ({
         character: character,
         stats: character.initialStats,
         inventory: character.startItems || [],
-        week: 1,
+        month: 1,
         history: [`Game started as ${character.title}`]
     }),
 
-    nextWeek: () => {
-        const { week, stats, currentJob, inventory } = get();
+    nextMonth: () => {
+        const { month, stats, currentJob, inventory } = get();
         
-        // Weekly income/expenses
-        let cashChange = -200; // Basic living cost
+        // Monthly income/expenses
+        let cashChange = -800; // Basic living cost (Monthly)
         let staminaChange = 0;
 
         if (currentJob) {
@@ -57,7 +57,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
         // For now simple calculation.
         
         set((state) => ({
-            week: state.week + 1,
+            month: state.month + 1,
             stats: {
                 ...state.stats,
                 cash: state.stats.cash + cashChange,
@@ -65,8 +65,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
             }
         }));
 
-        // Check max week
-        if (week >= 52) {
+        // Check max month
+        if (month >= 12) {
             // Determine Ending
             const finalStats = get().stats;
             const finalInventory = get().inventory;
@@ -114,7 +114,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
 
     resetGame: () => set({
         gameState: 'START',
-        week: 1,
+        month: 1,
         history: [],
         character: null,
         inventory: [],

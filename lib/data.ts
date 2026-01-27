@@ -115,8 +115,8 @@ export const JOBS: Job[] = [
         id: 'dish_washer',
         title: '洗碗工',
         description: '潮湿厨房里的繁重工作。仅限现金。',
-        salary: 300,
-        staminaCost: 20,
+        salary: 1200,
+        staminaCost: 40,
         requirements: {
             health: 40
         },
@@ -126,8 +126,8 @@ export const JOBS: Job[] = [
         id: 'uber_eats',
         title: '外卖配送',
         description: '零工经济。灵活但累人。',
-        salary: 400,
-        staminaCost: 15,
+        salary: 1600,
+        staminaCost: 30,
         requirements: {
             items: ['bike']
         },
@@ -137,8 +137,8 @@ export const JOBS: Job[] = [
         id: 'construction',
         title: '临时工',
         description: '建筑工地的重体力活。',
-        salary: 500,
-        staminaCost: 30,
+        salary: 2000,
+        staminaCost: 60,
         requirements: {
             health: 70
         },
@@ -148,8 +148,8 @@ export const JOBS: Job[] = [
         id: 'office_temp',
         title: '办公室临时工',
         description: '数据录入和归档。扼杀灵魂但安全。',
-        salary: 600,
-        staminaCost: 10,
+        salary: 2400,
+        staminaCost: 20,
         requirements: {
             credit: 600,
             items: ['suit'],

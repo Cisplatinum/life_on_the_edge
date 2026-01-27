@@ -11,7 +11,7 @@ import { GameEvent, Choice } from "@/lib/types"
 import { cn } from "@/lib/utils"
 
 export function EventCard({ onComplete }: { onComplete: () => void }) {
-    const { week, updateStats, stats, character } = useGameStore()
+    const { month, updateStats, stats, character } = useGameStore()
     const [currentEvent, setCurrentEvent] = useState<GameEvent | null>(null)
     const [selectedChoice, setSelectedChoice] = useState<string | null>(null)
 
@@ -21,13 +21,13 @@ export function EventCard({ onComplete }: { onComplete: () => void }) {
             !e.requiredCharacter || (character && e.requiredCharacter === character.id)
         );
 
-        // Find event for this week or pick random from eligible
-        const event = EVENTS.find(e => e.week === week && (!e.requiredCharacter || (character && e.requiredCharacter === character.id))) 
+        // Find event for this month or pick random from eligible
+        const event = EVENTS.find(e => e.month === month && (!e.requiredCharacter || (character && e.requiredCharacter === character.id))) 
             || eligibleEvents[Math.floor(Math.random() * eligibleEvents.length)]
             
         setCurrentEvent(event)
         setSelectedChoice(null)
-    }, [week, character])
+    }, [month, character])
 
     const handleChoice = (choice: Choice) => {
         // Check requirements (if any)
@@ -49,7 +49,7 @@ export function EventCard({ onComplete }: { onComplete: () => void }) {
         <Card className="w-full max-w-2xl mx-auto bg-zinc-900 border-zinc-800 shadow-2xl animate-in fade-in zoom-in duration-500">
             <CardHeader>
                 <div className="flex justify-between items-start mb-2">
-                    <Badge variant="outline" className="text-zinc-400 border-zinc-700">事件 #{week + 1024}</Badge>
+                    <Badge variant="outline" className="text-zinc-400 border-zinc-700">事件 #{month + 1024}</Badge>
                     <span className="text-xs text-zinc-500">紧急</span>
                 </div>
                 <CardTitle className="text-2xl text-zinc-100">{currentEvent.title}</CardTitle>
