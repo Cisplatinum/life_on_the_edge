@@ -51,6 +51,7 @@ export const characterPlaybooks: Record<string, Playbook> = {
                 {
                     id: 'immigrant_m1_e1',
                     title: '新的开始',
+                    day: 2,
                     description: '你刚来到这个城市，口袋里只有一点钱。你需要先找个地方落脚。',
                     type: 'sanity',
                     choices: [
@@ -71,6 +72,7 @@ export const characterPlaybooks: Record<string, Playbook> = {
                 {
                     id: 'immigrant_m1_e2',
                     title: '黑工机会',
+                    day: 15,
                     description: '老乡给你介绍了一个餐馆洗碗的工作，不需要身份，但很累。',
                     type: 'stamina',
                     choices: [
@@ -91,6 +93,7 @@ export const characterPlaybooks: Record<string, Playbook> = {
                 {
                     id: 'immigrant_m1_e3',
                     title: '移民局突击',
+                    day: 28,
                     description: '听说最近移民局在附近街区查得很严。',
                     type: 'sanity',
                     choices: [

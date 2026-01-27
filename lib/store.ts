@@ -12,6 +12,7 @@ interface GameStore {
     currentJob: Job | null;
     history: string[];
     eventStep: number; // 0 to 4 (M, R, M, R, M)
+    currentDay: number; // Derived from eventStep but stored for consistency
 
     // Actions
     startGame: (character: Character) => void;
@@ -28,6 +29,7 @@ interface GameStore {
 
     // Getters
     getCurrentEvent: () => GameEvent | null;
+    getCurrentDate: () => { month: number, day: number };
 }
 
 export const useGameStore = create<GameStore>((set, get) => ({
@@ -39,6 +41,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
     currentJob: null,
     history: [],
     eventStep: 0,
+    currentDay: 2, // Start on Day 2 (First Event)
 
     startGame: (character) => set({
         gameState: 'PLAYING',
@@ -47,6 +50,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
         inventory: character.startItems || [],
         month: 1,
         eventStep: 0,
+        currentDay: 2,
         history: [`Game started as ${character.title}`]
     }),
 
@@ -56,13 +60,49 @@ export const useGameStore = create<GameStore>((set, get) => ({
         const delta = effect(stats);
         get().updateStats(delta);
 
-        // Advance Step
-        const currentStep = get().eventStep;
-        if (currentStep >= 4) {
+        // Advance Step & Time
+        const prevStep = get().eventStep;
+        let nextStep = prevStep + 1;
+        let nextDay = get().currentDay;
+
+        // Determine next day based on step
+        const playbook = characterPlaybooks[get().character?.id || ''];
+        const mainEvents = playbook?.events[get().month] || [];
+
+        // Step mapping:
+        // 0 (Main 1, Day 2) -> 1 (Random 1, Day 8)
+        // 1 (Random 1, Day 8) -> 2 (Main 2, Day 15)
+        // 2 (Main 2, Day 15) -> 3 (Random 2, Day 22)
+        // 3 (Random 2, Day 22) -> 4 (Main 3, Day 28)
+        // 4 (Main 3, Day 28) -> End Month
+
+        if (prevStep === 0) nextDay = 8;
+        else if (prevStep === 1) nextDay = 15; // Should match Main Event 2
+        else if (prevStep === 2) nextDay = 22;
+        else if (prevStep === 3) nextDay = 28; // Should match Main Event 3
+
+        // Calculate Job Income
+        const daysPassed = nextDay - get().currentDay;
+        if (daysPassed > 0 && get().currentJob) {
+            const job = get().currentJob;
+            const income = daysPassed * (job?.salary || 0);
+            const staminaCost = daysPassed * (job?.staminaCost || 0);
+
+            get().updateStats({
+                cash: income,
+                stamina: -staminaCost
+            });
+            // Update history? Maybe too spammy. Let's silence for now or aggregate.
+        }
+
+        if (nextStep >= 5) { // 5 steps (0-4). Next is 5.
             // End of Month
             get().nextMonth();
         } else {
-            set((state) => ({ eventStep: state.eventStep + 1 }));
+            set((state) => ({
+                eventStep: nextStep,
+                currentDay: nextDay
+            }));
         }
     },
 
@@ -84,6 +124,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
         set((state) => ({
             month: state.month + 1,
             eventStep: 0, // Reset step
+            currentDay: 2, // Reset day
             stats: {
                 ...state.stats,
                 cash: state.stats.cash + cashChange,
@@ -146,7 +187,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
         character: null,
         inventory: [],
         currentJob: null,
-        eventStep: 0
+        eventStep: 0,
+        currentDay: 2
     }),
 
     addItem: (itemId) => set((state) => ({ inventory: [...state.inventory, itemId] })),
@@ -179,6 +221,11 @@ export const useGameStore = create<GameStore>((set, get) => ({
             const randomIndex = Math.floor(Math.random() * randomEvents.length);
             return randomEvents[randomIndex];
         }
+    },
+
+    getCurrentDate: () => {
+        const { month, currentDay } = get();
+        return { month, day: currentDay };
     }
 
 }));

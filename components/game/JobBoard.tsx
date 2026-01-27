@@ -42,7 +42,7 @@ export function JobBoard() {
                                     {isCurrent && <Badge variant="outline" className="border-emerald-500 text-emerald-500">工作中</Badge>}
                                 </div>
                                 <p className="text-xs text-zinc-400 mt-1">{job.description}</p>
-                                
+
                                 <div className="mt-2 space-y-1">
                                     <div className="text-xs text-zinc-500">要求:</div>
                                     <div className="flex flex-wrap gap-1">
@@ -64,19 +64,19 @@ export function JobBoard() {
                                     </div>
                                 </div>
                             </div>
-                            
+
                             <div className="mt-4 flex items-center justify-between">
                                 <div className="flex flex-col">
                                     <span className="text-emerald-400 font-mono text-sm">
-                                        +${job.salary}/月
+                                        +${job.salary}/天
                                     </span>
                                     <span className="text-blue-400 font-mono text-xs">
-                                        -{job.staminaCost} 体力/月
+                                        -{job.staminaCost} 体力/天
                                     </span>
                                 </div>
                                 {isCurrent ? (
-                                    <Button 
-                                        size="sm" 
+                                    <Button
+                                        size="sm"
                                         variant="destructive"
                                         onClick={() => setJob(null)}
                                         className="h-7 text-xs"
@@ -84,8 +84,8 @@ export function JobBoard() {
                                         辞职
                                     </Button>
                                 ) : (
-                                    <Button 
-                                        size="sm" 
+                                    <Button
+                                        size="sm"
                                         disabled={!available}
                                         onClick={() => setJob(job)}
                                         className="h-7 text-xs bg-zinc-800 hover:bg-zinc-700 text-zinc-100"

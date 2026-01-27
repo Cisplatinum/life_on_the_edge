@@ -7,7 +7,8 @@ import { cn, formatGameDate } from "@/lib/utils"
 import { Wallet, CreditCard, Brain, Heart, Zap } from "lucide-react"
 
 export function StatsPanel() {
-    const { stats, month } = useGameStore()
+    const { stats, getCurrentDate } = useGameStore()
+    const { month, day } = getCurrentDate()
 
     // Helper to determine color based on value thresholds
     const getCreditColor = (val: number) => {
@@ -38,7 +39,7 @@ export function StatsPanel() {
         <Card className="w-full bg-black/50 border-zinc-800 backdrop-blur-sm">
             <CardHeader className="pb-2">
                 <div className="flex justify-between items-center">
-                    <CardTitle className="text-xl font-bold tracking-widest text-zinc-100">{formatGameDate(month)}</CardTitle>
+                    <CardTitle className="text-xl font-bold tracking-widest text-zinc-100">{formatGameDate(month, day)}</CardTitle>
                     <div className="text-xs text-zinc-500 uppercase tracking-widest">状态: 存活</div>
                 </div>
             </CardHeader>

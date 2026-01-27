@@ -115,8 +115,8 @@ export const JOBS: Job[] = [
         id: 'dish_washer',
         title: '洗碗工',
         description: '潮湿厨房里的繁重工作。仅限现金。',
-        salary: 1200,
-        staminaCost: 40,
+        salary: 40,
+        staminaCost: 2,
         requirements: {
             health: 40
         },
@@ -126,8 +126,8 @@ export const JOBS: Job[] = [
         id: 'uber_eats',
         title: '外卖配送',
         description: '零工经济。灵活但累人。',
-        salary: 1600,
-        staminaCost: 30,
+        salary: 55,
+        staminaCost: 1,
         requirements: {
             items: ['bike']
         },
@@ -137,8 +137,8 @@ export const JOBS: Job[] = [
         id: 'construction',
         title: '临时工',
         description: '建筑工地的重体力活。',
-        salary: 2000,
-        staminaCost: 60,
+        salary: 70,
+        staminaCost: 3,
         requirements: {
             health: 70
         },
@@ -148,8 +148,8 @@ export const JOBS: Job[] = [
         id: 'office_temp',
         title: '办公室临时工',
         description: '数据录入和归档。扼杀灵魂但安全。',
-        salary: 2400,
-        staminaCost: 20,
+        salary: 80,
+        staminaCost: 1,
         requirements: {
             credit: 600,
             items: ['suit'],
@@ -220,90 +220,90 @@ export const EVENTS: GameEvent[] = [
             }
         ]
     },
-         {
-             id: 'found_money',
-             type: 'cash',
-             title: '幸运日',
-             description: '你在地上发现了一个钱包。',
-             choices: [
-                 {
-                     id: 'keep',
-                     text: '据为己有',
-                     effect: (stats) => ({ cash: +200, credit: -10 }),
-                     description: '+$200, 信用 -10'
-                 },
-                 {
-                     id: 'return',
-                     text: '归还钱包',
-                     effect: (stats) => ({ credit: +20, sanity: +10 }),
-                     description: '信用 +20, 理智 +10'
-                 }
-             ]
-         },
-         // Character Specific Events
-         {
-             id: 'immigration_raid',
-             requiredCharacter: 'immigrant',
-             type: 'sanity',
-             title: '移民局突袭',
-             description: '移民局官员正在突袭你的工作场所。',
-             choices: [
-                 {
-                     id: 'hide',
-                     text: '躲在冷库',
-                     effect: (stats) => ({ health: -10, sanity: -20 }),
-                     description: '健康 -10, 理智 -20'
-                 },
-                 {
-                     id: 'run_back',
-                     text: '从后门逃跑',
-                     effect: (stats) => ({ health: -5, sanity: -10 }), // lower risk?
-                     description: '健康 -5, 理智 -10'
-                 }
-             ]
-         },
-         {
-             id: 'alimony_demand',
-             requiredCharacter: 'clerk',
-             type: 'cash',
-             title: '法律传票',
-             description: '你的前妻要求支付拖欠的赡养费。',
-             choices: [
-                 {
-                     id: 'pay',
-                     text: '支付 ($300)',
-                     effect: (stats) => ({ cash: -300, sanity: +5 }),
-                     description: '-$300'
-                 },
-                 {
-                     id: 'ignore',
-                     text: '忽略它',
-                     effect: (stats) => ({ credit: -30, sanity: -10 }),
-                     description: '信用 -30, 压力上升'
-                 }
-             ]
-         },
-         {
-             id: 'flashback_episode',
-             requiredCharacter: 'veteran',
-             type: 'sanity',
-             title: '烟花',
-             description: '附近的孩子们在放烟花。听起来像迫击炮火。',
-             choices: [
-                 {
-                     id: 'medicate',
-                     text: '服药 ($50)',
-                     effect: (stats) => ({ cash: -50, sanity: +10 }),
-                     description: '-$50, 理智 +10'
-                 },
-                 {
-                     id: 'suffer',
-                     text: '忍受',
-                     effect: (stats) => ({ sanity: -30 }),
-                     description: '理智 -30'
-                 }
-             ]
-         }
-     ];
-     
-     export const RANDOM_EVENTS = EVENTS; // For now, all events can be random if not week-bound
+    {
+        id: 'found_money',
+        type: 'cash',
+        title: '幸运日',
+        description: '你在地上发现了一个钱包。',
+        choices: [
+            {
+                id: 'keep',
+                text: '据为己有',
+                effect: (stats) => ({ cash: +200, credit: -10 }),
+                description: '+$200, 信用 -10'
+            },
+            {
+                id: 'return',
+                text: '归还钱包',
+                effect: (stats) => ({ credit: +20, sanity: +10 }),
+                description: '信用 +20, 理智 +10'
+            }
+        ]
+    },
+    // Character Specific Events
+    {
+        id: 'immigration_raid',
+        requiredCharacter: 'immigrant',
+        type: 'sanity',
+        title: '移民局突袭',
+        description: '移民局官员正在突袭你的工作场所。',
+        choices: [
+            {
+                id: 'hide',
+                text: '躲在冷库',
+                effect: (stats) => ({ health: -10, sanity: -20 }),
+                description: '健康 -10, 理智 -20'
+            },
+            {
+                id: 'run_back',
+                text: '从后门逃跑',
+                effect: (stats) => ({ health: -5, sanity: -10 }), // lower risk?
+                description: '健康 -5, 理智 -10'
+            }
+        ]
+    },
+    {
+        id: 'alimony_demand',
+        requiredCharacter: 'clerk',
+        type: 'cash',
+        title: '法律传票',
+        description: '你的前妻要求支付拖欠的赡养费。',
+        choices: [
+            {
+                id: 'pay',
+                text: '支付 ($300)',
+                effect: (stats) => ({ cash: -300, sanity: +5 }),
+                description: '-$300'
+            },
+            {
+                id: 'ignore',
+                text: '忽略它',
+                effect: (stats) => ({ credit: -30, sanity: -10 }),
+                description: '信用 -30, 压力上升'
+            }
+        ]
+    },
+    {
+        id: 'flashback_episode',
+        requiredCharacter: 'veteran',
+        type: 'sanity',
+        title: '烟花',
+        description: '附近的孩子们在放烟花。听起来像迫击炮火。',
+        choices: [
+            {
+                id: 'medicate',
+                text: '服药 ($50)',
+                effect: (stats) => ({ cash: -50, sanity: +10 }),
+                description: '-$50, 理智 +10'
+            },
+            {
+                id: 'suffer',
+                text: '忍受',
+                effect: (stats) => ({ sanity: -30 }),
+                description: '理智 -30'
+            }
+        ]
+    }
+];
+
+export const RANDOM_EVENTS = EVENTS; // For now, all events can be random if not week-bound
