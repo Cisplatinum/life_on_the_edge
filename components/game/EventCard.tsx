@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import { useGameStore } from "@/lib/store"
 import { GameEvent, Choice } from "@/lib/types"
-import { cn } from "@/lib/utils"
+import { cn, formatGameDate } from "@/lib/utils"
 import { useEffect, useState } from "react"
 
 export function EventCard() {
@@ -44,7 +44,7 @@ export function EventCard() {
             <CardHeader>
                 <div className="flex justify-between items-start mb-2">
                     <Badge variant="outline" className="text-zinc-400 border-zinc-700">
-                        {currentEvent.month ? `第 ${month} 月 - 事件` : `随机事件`}
+                        {currentEvent.month ? `${formatGameDate(month)} - 事件` : `随机事件`}
                         <span className="ml-2 text-zinc-600">#{eventStep + 1}</span>
                     </Badge>
                     <span className="text-xs text-zinc-500">

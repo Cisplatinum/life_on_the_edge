@@ -3,7 +3,7 @@
 import { Progress } from "@/components/ui/progress"
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
 import { useGameStore } from "@/lib/store"
-import { cn } from "@/lib/utils"
+import { cn, formatGameDate } from "@/lib/utils"
 import { Wallet, CreditCard, Brain, Heart, Zap } from "lucide-react"
 
 export function StatsPanel() {
@@ -38,7 +38,7 @@ export function StatsPanel() {
         <Card className="w-full bg-black/50 border-zinc-800 backdrop-blur-sm">
             <CardHeader className="pb-2">
                 <div className="flex justify-between items-center">
-                    <CardTitle className="text-xl font-bold tracking-widest text-zinc-100">第 {month} 月</CardTitle>
+                    <CardTitle className="text-xl font-bold tracking-widest text-zinc-100">{formatGameDate(month)}</CardTitle>
                     <div className="text-xs text-zinc-500 uppercase tracking-widest">状态: 存活</div>
                 </div>
             </CardHeader>
@@ -82,8 +82,8 @@ export function StatsPanel() {
                     </div>
                 </div>
 
-                 {/* Health */}
-                 <div className="flex flex-col space-y-2 p-3 rounded-md bg-zinc-900/50 border border-zinc-800">
+                {/* Health */}
+                <div className="flex flex-col space-y-2 p-3 rounded-md bg-zinc-900/50 border border-zinc-800">
                     <div className="flex items-center justify-between text-zinc-400 text-sm font-medium">
                         <span className="flex items-center gap-2"><Heart className="w-4 h-4" /> 健康</span>
                         <span className={cn("font-mono", stats.health < 30 ? "text-red-500" : "text-zinc-200")}>

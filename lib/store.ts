@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { GameStats, GameState, Character, GameEvent, Item, Job, Playbook } from './types';
 import { characterPlaybooks, randomEvents } from './playbooks';
+import { formatGameDate } from './utils';
 
 interface GameStore {
     stats: GameStats;
@@ -88,7 +89,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
                 cash: state.stats.cash + cashChange,
                 stamina: Math.max(0, state.stats.stamina + staminaChange)
             },
-            history: [...state.history, `Month ${state.month} ended`]
+            history: [...state.history, `${formatGameDate(state.month)} 结束了`]
         }));
 
         // Check max month
