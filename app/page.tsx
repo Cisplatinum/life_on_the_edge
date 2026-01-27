@@ -34,8 +34,9 @@ export default function Home() {
     }
   }, [stats, gameState, setGameState])
 
-  const handleNextMonth = () => {
-    nextMonth()
+  const handleEventComplete = () => {
+    // This is now handled by the store internally
+    // We just ensure the event card is visible
     setIsEventActive(true)
     setActiveSystem(null)
   }
@@ -60,72 +61,69 @@ export default function Home() {
             {gameState === 'PLAYING' && (
               <div className="flex-1 flex flex-col max-w-4xl mx-auto w-full space-y-6">
                 <StatsPanel />
-                
+
                 {/* Middle Section: Event or System */}
                 <div className="flex-1 flex flex-col items-center justify-center py-4">
-                    {activeSystem ? (
-                        <div className="w-full space-y-4 animate-in fade-in slide-in-from-bottom-4 duration-300">
-                            <div className="flex justify-end">
-                                <Button 
-                                    variant="ghost" 
-                                    size="sm" 
-                                    onClick={() => setActiveSystem(null)}
-                                    className="text-zinc-500 hover:text-zinc-100"
-                                >
-                                    <X className="w-4 h-4 mr-2" /> 返回
-                                </Button>
-                            </div>
-                            {activeSystem === 'shop' && <Shop />}
-                            {activeSystem === 'jobs' && <JobBoard />}
-                            {activeSystem === 'inventory' && <Inventory />}
-                        </div>
-                    ) : (
-                        <div className="w-full flex justify-center">
-                            <EventCard 
-                                key={month} 
-                                onComplete={handleNextMonth} 
-                            />
-                        </div>
-                    )}
+                  {activeSystem ? (
+                    <div className="w-full space-y-4 animate-in fade-in slide-in-from-bottom-4 duration-300">
+                      <div className="flex justify-end">
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => setActiveSystem(null)}
+                          className="text-zinc-500 hover:text-zinc-100"
+                        >
+                          <X className="w-4 h-4 mr-2" /> 返回
+                        </Button>
+                      </div>
+                      {activeSystem === 'shop' && <Shop />}
+                      {activeSystem === 'jobs' && <JobBoard />}
+                      {activeSystem === 'inventory' && <Inventory />}
+                    </div>
+                  ) : (
+                    <div className="w-full flex justify-center">
+                      <EventCard />
+                    </div>
+                  )}
                 </div>
 
                 {/* Bottom Section: System Buttons */}
                 <div className="sticky bottom-0 pb-4 pt-2 bg-black/60 backdrop-blur-md border-t border-zinc-800/50 -mx-4 px-4 md:-mx-8 md:px-8">
-                    <div className="flex justify-center gap-4 md:gap-8">
-                        <Button 
-                            variant="ghost"
-                            onClick={() => toggleSystem('shop')}
-                            className={cn(
-                                "flex flex-col items-center gap-1 h-auto py-2 px-4 transition-all",
-                                activeSystem === 'shop' ? "text-emerald-400 bg-emerald-400/10" : "text-zinc-400 hover:text-zinc-100"
-                            )}
-                        >
-                            <ShoppingBag className="w-6 h-6" />
-                            <span className="text-[10px] uppercase tracking-widest font-bold">商店</span>
-                        </Button>
-                        <Button 
-                            variant="ghost"
-                            onClick={() => toggleSystem('jobs')}
-                            className={cn(
-                                "flex flex-col items-center gap-1 h-auto py-2 px-4 transition-all",
-                                activeSystem === 'jobs' ? "text-blue-400 bg-blue-400/10" : "text-zinc-400 hover:text-zinc-100"
-                            )}
-                        >
-                            <Briefcase className="w-6 h-6" />
-                            <span className="text-[10px] uppercase tracking-widest font-bold">工作</span>
-                        </Button>
-                        <Button 
-                            variant="ghost"
-                            onClick={() => toggleSystem('inventory')}
-                            className={cn(
-                                "flex flex-col items-center gap-1 h-auto py-2 px-4 transition-all",
-                                activeSystem === 'inventory' ? "text-amber-400 bg-amber-400/10" : "text-zinc-400 hover:text-zinc-100"
-                            )}
-                        >
-                            <Backpack className="w-6 h-6" />
-                            <span className="text-[10px] uppercase tracking-widest font-bold">仓库</span>
-                        </Button>
-                    </div>
+                  <div className="flex justify-center gap-4 md:gap-8">
+                    <Button
+                      variant="ghost"
+                      onClick={() => toggleSystem('shop')}
+                      className={cn(
+                        "flex flex-col items-center gap-1 h-auto py-2 px-4 transition-all",
+                        activeSystem === 'shop' ? "text-emerald-400 bg-emerald-400/10" : "text-zinc-400 hover:text-zinc-100"
+                      )}
+                    >
+                      <ShoppingBag className="w-6 h-6" />
+                      <span className="text-[10px] uppercase tracking-widest font-bold">商店</span>
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      onClick={() => toggleSystem('jobs')}
+                      className={cn(
+                        "flex flex-col items-center gap-1 h-auto py-2 px-4 transition-all",
+                        activeSystem === 'jobs' ? "text-blue-400 bg-blue-400/10" : "text-zinc-400 hover:text-zinc-100"
+                      )}
+                    >
+                      <Briefcase className="w-6 h-6" />
+                      <span className="text-[10px] uppercase tracking-widest font-bold">工作</span>
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      onClick={() => toggleSystem('inventory')}
+                      className={cn(
+                        "flex flex-col items-center gap-1 h-auto py-2 px-4 transition-all",
+                        activeSystem === 'inventory' ? "text-amber-400 bg-amber-400/10" : "text-zinc-400 hover:text-zinc-100"
+                      )}
+                    >
+                      <Backpack className="w-6 h-6" />
+                      <span className="text-[10px] uppercase tracking-widest font-bold">仓库</span>
+                    </Button>
+                  </div>
                 </div>
               </div>
             )}

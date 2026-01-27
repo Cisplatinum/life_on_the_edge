@@ -62,3 +62,10 @@ export interface GameEvent {
     choices: Choice[];
     requiredCharacter?: string; // If present, only this character gets this event
 }
+
+export interface Playbook {
+    characterId: string;
+    events: {
+        [month: number]: GameEvent[]; // 3 fixed events per month
+    };
+}

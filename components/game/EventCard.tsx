@@ -5,52 +5,51 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import { useGameStore } from "@/lib/store"
-import { EVENTS, RANDOM_EVENTS } from "@/lib/data"
-import { useEffect, useState } from "react"
 import { GameEvent, Choice } from "@/lib/types"
 import { cn } from "@/lib/utils"
+import { useEffect, useState } from "react"
 
-export function EventCard({ onComplete }: { onComplete: () => void }) {
-    const { month, updateStats, stats, character } = useGameStore()
+export function EventCard() {
+    const { getCurrentEvent, handleEventChoice, month, eventStep, character } = useGameStore()
     const [currentEvent, setCurrentEvent] = useState<GameEvent | null>(null)
     const [selectedChoice, setSelectedChoice] = useState<string | null>(null)
 
+    // Update event when dependencies change
     useEffect(() => {
-        // Filter events eligible for this character
-        const eligibleEvents = RANDOM_EVENTS.filter(e => 
-            !e.requiredCharacter || (character && e.requiredCharacter === character.id)
-        );
-
-        // Find event for this month or pick random from eligible
-        const event = EVENTS.find(e => e.month === month && (!e.requiredCharacter || (character && e.requiredCharacter === character.id))) 
-            || eligibleEvents[Math.floor(Math.random() * eligibleEvents.length)]
-            
-        setCurrentEvent(event)
-        setSelectedChoice(null)
-    }, [month, character])
+        const event = getCurrentEvent();
+        setCurrentEvent(event);
+        setSelectedChoice(null); // Reset choice for new event
+    }, [month, eventStep, character, getCurrentEvent])
 
     const handleChoice = (choice: Choice) => {
         // Check requirements (if any)
         if (choice.requiredItem) {
-             // ... checking logic would go here
+            // ... checking logic would go here
         }
 
         setSelectedChoice(choice.id)
-        const effects = choice.effect(stats)
-        updateStats(effects)
 
-        // Call onComplete immediately
-        onComplete()
+        // Delay slightly to show selection? Or immediate?
+        // Let's do immediate for now as per user request for seamlessness, 
+        // but maybe a small delay for visual feedback is nice.
+        setTimeout(() => {
+            handleEventChoice(choice.id, choice.effect)
+        }, 300)
     }
 
-    if (!currentEvent) return <div>加载中...</div>
+    if (!currentEvent) return <div className="text-zinc-500 animate-pulse text-center p-8">等待命运的召唤...</div>
 
     return (
         <Card className="w-full max-w-2xl mx-auto bg-zinc-900 border-zinc-800 shadow-2xl animate-in fade-in zoom-in duration-500">
             <CardHeader>
                 <div className="flex justify-between items-start mb-2">
-                    <Badge variant="outline" className="text-zinc-400 border-zinc-700">事件 #{month + 1024}</Badge>
-                    <span className="text-xs text-zinc-500">紧急</span>
+                    <Badge variant="outline" className="text-zinc-400 border-zinc-700">
+                        {currentEvent.month ? `第 ${month} 月 - 事件` : `随机事件`}
+                        <span className="ml-2 text-zinc-600">#{eventStep + 1}</span>
+                    </Badge>
+                    <span className="text-xs text-zinc-500">
+                        {currentEvent.type ? currentEvent.type.toUpperCase() : 'EVENT'}
+                    </span>
                 </div>
                 <CardTitle className="text-2xl text-zinc-100">{currentEvent.title}</CardTitle>
                 <CardDescription className="text-lg text-zinc-400 mt-4 leading-relaxed">
@@ -61,19 +60,21 @@ export function EventCard({ onComplete }: { onComplete: () => void }) {
             <Separator className="bg-zinc-800" />
 
             <CardContent className="pt-6 space-y-4">
-                {currentEvent.choices.map((choice, index) => (
+                {currentEvent.choices.map((choice) => (
                     <Button
                         key={choice.id}
                         variant="outline"
                         className={cn(
-                            "w-full justify-between h-auto py-4 px-6 border-zinc-800 hover:bg-zinc-800 hover:text-zinc-100 hover:border-zinc-600 transition-all",
+                            "w-full justify-between h-auto py-4 px-6 border-zinc-800 hover:bg-zinc-800 hover:text-zinc-100 hover:border-zinc-600 transition-all text-left whitespace-normal",
                             selectedChoice === choice.id && "bg-zinc-100 text-zinc-900 border-zinc-100 hover:bg-zinc-100"
                         )}
                         onClick={() => handleChoice(choice)}
                         disabled={selectedChoice !== null}
                     >
-                        <span className="font-semibold">{choice.text}</span>
-                        <span className="text-xs opacity-70 font-mono">{choice.description}</span>
+                        <span className="font-semibold flex-1">{choice.text}</span>
+                        {choice.description && (
+                            <span className="text-xs opacity-70 font-mono ml-2 text-right shrink-0">{choice.description}</span>
+                        )}
                     </Button>
                 ))}
             </CardContent>
