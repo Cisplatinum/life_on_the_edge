@@ -66,9 +66,14 @@ export function JobBoard() {
                             </div>
                             
                             <div className="mt-4 flex items-center justify-between">
-                                <span className="text-emerald-400 font-mono text-sm">
-                                    ${job.salary}/周
-                                </span>
+                                <div className="flex flex-col">
+                                    <span className="text-emerald-400 font-mono text-sm">
+                                        +${job.salary}/周
+                                    </span>
+                                    <span className="text-blue-400 font-mono text-xs">
+                                        -{job.staminaCost} 体力/周
+                                    </span>
+                                </div>
                                 {isCurrent ? (
                                     <Button 
                                         size="sm" 

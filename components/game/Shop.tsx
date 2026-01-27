@@ -12,7 +12,10 @@ export function Shop() {
     const handleBuy = (itemId: string, price: number, effect?: any) => {
         if (stats.cash >= price) {
             updateStats({ cash: -price, ...effect })
-            addItem(itemId)
+            // Only add to inventory if it's not a consumable (no immediate effect)
+            if (!effect) {
+                addItem(itemId)
+            }
         }
     }
 

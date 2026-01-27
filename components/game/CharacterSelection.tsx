@@ -54,6 +54,10 @@ function CharacterCard({ character, onSelect }: { character: Character, onSelect
                         <span>健康</span>
                         <span className={character.initialStats.health < 50 ? "text-red-400" : "text-zinc-400"}>{character.initialStats.health}%</span>
                     </div>
+                    <div className="flex justify-between">
+                        <span>体力</span>
+                        <span className={character.initialStats.stamina < 50 ? "text-red-400" : "text-zinc-400"}>{character.initialStats.stamina}%</span>
+                    </div>
                 </div>
 
                 <div className="flex-1" />

@@ -24,7 +24,7 @@ interface GameStore {
 }
 
 export const useGameStore = create<GameStore>((set, get) => ({
-    stats: { cash: 0, credit: 0, sanity: 0, health: 0 },
+    stats: { cash: 0, credit: 0, sanity: 0, health: 0, stamina: 0 },
     week: 1,
     gameState: 'START',
     character: null,
@@ -46,8 +46,11 @@ export const useGameStore = create<GameStore>((set, get) => ({
         
         // Weekly income/expenses
         let cashChange = -200; // Basic living cost
+        let staminaChange = 0;
+
         if (currentJob) {
             cashChange += currentJob.salary;
+            staminaChange -= (currentJob.staminaCost || 0);
         }
         
         // Check if renting (Inventory contains 'apartment_key' or similar? Or just assume living cost)
@@ -57,7 +60,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
             week: state.week + 1,
             stats: {
                 ...state.stats,
-                cash: state.stats.cash + cashChange
+                cash: state.stats.cash + cashChange,
+                stamina: Math.max(0, state.stats.stamina + staminaChange)
             }
         }));
 
@@ -85,6 +89,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
             credit: Math.min(850, Math.max(300, state.stats.credit + (delta.credit || 0))),
             sanity: Math.min(100, Math.max(0, state.stats.sanity + (delta.sanity || 0))),
             health: Math.min(100, Math.max(0, state.stats.health + (delta.health || 0))),
+            stamina: Math.min(100, Math.max(0, state.stats.stamina + (delta.stamina || 0))),
         };
 
         // Check Kill Lines

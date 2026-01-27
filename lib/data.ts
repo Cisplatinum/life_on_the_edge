@@ -10,7 +10,8 @@ export const CHARACTERS: Character[] = [
             cash: 100,
             credit: 300,
             sanity: 40,
-            health: 60
+            health: 60,
+            stamina: 90
         },
         perks: ['黑工: 可以无需ID检查工作', '生存专家: 饥饿消耗健康的速度降低20%'],
         startItems: []
@@ -24,7 +25,8 @@ export const CHARACTERS: Character[] = [
             cash: 500,
             credit: 500,
             sanity: 50,
-            health: 80
+            health: 80,
+            stamina: 60
         },
         perks: ['官僚: 谈判成功率 +10%', '前世: 初始拥有“廉价西装”'],
         startItems: ['suit']
@@ -38,7 +40,8 @@ export const CHARACTERS: Character[] = [
             cash: 200,
             credit: 400,
             sanity: 20,
-            health: 90
+            health: 90,
+            stamina: 80
         },
         perks: ['战斗训练: 生命上限 +20', '闪回: 随机理智下降'],
         startItems: ['medals']
@@ -50,8 +53,8 @@ export const SHOP_ITEMS: Item[] = [
         id: 'bread',
         name: '陈旧面包',
         price: 10,
-        description: '+10 健康',
-        effect: { health: 10 },
+        description: '+10 体力',
+        effect: { stamina: 10 },
         resaleValue: 0
     },
     {
@@ -113,6 +116,7 @@ export const JOBS: Job[] = [
         title: '洗碗工',
         description: '潮湿厨房里的繁重工作。仅限现金。',
         salary: 300,
+        staminaCost: 20,
         requirements: {
             health: 40
         },
@@ -123,6 +127,7 @@ export const JOBS: Job[] = [
         title: '外卖配送',
         description: '零工经济。灵活但累人。',
         salary: 400,
+        staminaCost: 15,
         requirements: {
             items: ['bike']
         },
@@ -133,6 +138,7 @@ export const JOBS: Job[] = [
         title: '临时工',
         description: '建筑工地的重体力活。',
         salary: 500,
+        staminaCost: 30,
         requirements: {
             health: 70
         },
@@ -143,6 +149,7 @@ export const JOBS: Job[] = [
         title: '办公室临时工',
         description: '数据录入和归档。扼杀灵魂但安全。',
         salary: 600,
+        staminaCost: 10,
         requirements: {
             credit: 600,
             items: ['suit'],

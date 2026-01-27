@@ -1,10 +1,11 @@
-export type StatType = 'cash' | 'credit' | 'sanity' | 'health';
+export type StatType = 'cash' | 'credit' | 'sanity' | 'health' | 'stamina';
 
 export interface GameStats {
     cash: number;
     credit: number;
     sanity: number;
     health: number;
+    stamina: number;
 }
 
 export type GameState = 'START' | 'CHARACTER_SELECT' | 'PLAYING' | 'GAME_OVER_NORMAL' | 'GAME_OVER_NOMAD' | 'GAME_OVER_BAD' | 'GAME_OVER_DARK';
@@ -23,10 +24,12 @@ export interface Job {
     title: string;
     description: string;
     salary: number; // Weekly salary
+    staminaCost: number; // Weekly stamina cost
     requirements: {
         credit?: number;
         sanity?: number;
         health?: number;
+        stamina?: number;
         items?: string[];
     };
     risk?: number; // 0-100% chance of something bad happening
