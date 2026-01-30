@@ -62,6 +62,7 @@ export interface GameEvent {
     description: string;
     choices: Choice[];
     requiredCharacter?: string; // If present, only this character gets this event
+    condition?: (stats: GameStats, inventory: string[]) => boolean;
 }
 
 export interface Playbook {

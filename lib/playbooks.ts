@@ -6,6 +6,7 @@ export const randomEvents: GameEvent[] = [
         title: '爆胎',
         description: '你的车在路上突然爆胎了，这可是你赖以生存的工具。',
         type: 'cash',
+        condition: (stats, inventory) => inventory.includes('van') || inventory.includes('bike'),
         choices: [
             {
                 id: 'fix_tire',

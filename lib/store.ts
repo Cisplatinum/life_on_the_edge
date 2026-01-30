@@ -216,10 +216,26 @@ export const useGameStore = create<GameStore>((set, get) => ({
             };
         } else {
             // Random Event
-            // Determine random event deterministically or randomly? 
-            // For now simple random from pool
-            const randomIndex = Math.floor(Math.random() * randomEvents.length);
-            return randomEvents[randomIndex];
+            const { stats, inventory } = get();
+
+            // Filter events based on conditions
+            const availableEvents = randomEvents.filter(event => {
+                if (!event.condition) return true;
+                return event.condition(stats, inventory);
+            });
+
+            if (availableEvents.length === 0) {
+                // Fallback
+                return {
+                    id: 'fallback_random',
+                    title: '平静的一天',
+                    description: '什么都没有发生。',
+                    choices: [{ id: 'ok', text: '继续', effect: () => ({}) }]
+                };
+            }
+
+            const randomIndex = Math.floor(Math.random() * availableEvents.length);
+            return availableEvents[randomIndex];
         }
     },
 
